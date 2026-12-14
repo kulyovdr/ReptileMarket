@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ReptileMarket.Frontend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6baa95e67311a67248e6f81d1f760d7d3d61fecb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+513ae36746106833b5a5bf714f2922bff4a84abd")]
 [assembly: System.Reflection.AssemblyProductAttribute("ReptileMarket.Frontend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ReptileMarket.Frontend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -16,105 +16,105 @@ build_property.EntryPointFilePath =
 build_property._SupportedPlatformList = browser
 build_property.RootNamespace = ReptileMarket.Frontend
 build_property.RootNamespace = ReptileMarket.Frontend
-build_property.ProjectDir = C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\
+build_property.ProjectDir = C:\Users\danil\Desktop\ReptileMarket\reptilemarket.frontend\reptilemarket.frontend\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = false
 build_property.RazorLangVersion = 9.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend
+build_property.MSBuildProjectDirectory = C:\Users\danil\Desktop\ReptileMarket\reptilemarket.frontend\reptilemarket.frontend
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 9.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/App.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/App.razor]
 build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Layout/AuthCard.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Layout/AuthCard.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XEF1dGhDYXJkLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Layout/DateField.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Layout/DateField.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XERhdGVGaWVsZC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Layout/Footer.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Layout/Footer.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XEZvb3Rlci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Layout/Header.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Layout/Header.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XEhlYWRlci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Layout/InProgress.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Layout/InProgress.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XEluUHJvZ3Jlc3MucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Layout/MainLayout.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Layout/MainLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE1haW5MYXlvdXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Layout/SearchFilters.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Layout/SearchFilters.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XFNlYXJjaEZpbHRlcnMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Pages/Catalog.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Pages/Catalog.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2F0YWxvZy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Pages/Chats.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Pages/Chats.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhdHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Pages/ChatView.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Pages/ChatView.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhdFZpZXcucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Pages/Favorites.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Pages/Favorites.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRmF2b3JpdGVzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Pages/Home.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSG9tZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Pages/Login.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Pages/Login.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9naW4ucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Pages/Morphopedia.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Pages/Morphopedia.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTW9ycGhvcGVkaWEucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Pages/MyProducts.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Pages/MyProducts.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTXlQcm9kdWN0cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Pages/News.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Pages/News.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTmV3cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Pages/ProductForm.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Pages/ProductForm.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdEZvcm0ucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Pages/ProductView.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Pages/ProductView.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdFZpZXcucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Pages/Profile.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Pages/Profile.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Pages/Register.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Pages/Register.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUmVnaXN0ZXIucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/Pages/SellerProfile.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/Pages/SellerProfile.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VsbGVyUHJvZmlsZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/danil/Desktop/ReptileMarket/ReptileMarket.Frontend/ReptileMarket.Frontend/_Imports.razor]
+[C:/Users/danil/Desktop/ReptileMarket/reptilemarket.frontend/reptilemarket.frontend/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
