@@ -26,7 +26,11 @@
             <input id="register-password" type="password" @bind="Password" autocomplete="new-password" />
         </div>
 
-        <button type="submit" class="btn btn-primary auth-submit">Регистрироваться</button>
+        @if (!string.IsNullOrWhiteSpace(Error))
+        {
+            <p class="empty-state" role="alert">@Error</p>
+        }
+        <button type="submit" class="btn btn-primary auth-submit" disabled="@Busy">@(Busy ? "Создаём аккаунт…" : "Регистрироваться")</button>
 
         <p class="auth-switch">
             У вас есть аккаунт? <a class="auth-switch-link" href="/login">Войти</a>
@@ -40,10 +44,25 @@
     private string Email { get; set; } = string.Empty;
     private string Password { get; set; } = string.Empty;
 
-    private void HandleSubmit()
+    private bool Busy;
+    private string? Error;
+
+    private async Task HandleSubmit()
     {
-        var name = !string.IsNullOrWhiteSpace(DisplayName) ? DisplayName : Login;
-        Account.Login(string.IsNullOrWhiteSpace(name) ? "Гость" : name);
-        Navigation.NavigateTo("/");
+        Busy = true;
+        Error = null;
+        try
+        {
+            await Account.RegisterAsync(DisplayName.Trim(), Login.Trim(), Email.Trim(), Password);
+            Navigation.NavigateTo("/");
+        }
+        catch (Exception ex) when (ex is MarketplaceApiException or HttpRequestException)
+        {
+            Error = ex is HttpRequestException ? "Не удалось подключиться к серверу." : ex.Message;
+        }
+        finally
+        {
+            Busy = false;
+        }
     }
 }

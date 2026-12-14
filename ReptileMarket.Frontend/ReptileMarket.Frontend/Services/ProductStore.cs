@@ -20,161 +20,269 @@ namespace ReptileMarket.Frontend.Services
     }
 
     public record DemoProduct(int Id, string Species, string Morph, int Price, string City, string Address, string Sex, string Age, string Description, DateTime HatchDate,
-        string? Diet = null, string? Breeding = null, string? Shipping = null, string? Exchange = null, string? Weight = null, DateTime? Published = null, int SellerId = 0);
+        string? Diet = null, string? Breeding = null, string? Shipping = null, string? Exchange = null, string? Weight = null, DateTime? Published = null, int SellerId = 0, string? PhotoUrl = null, int PhotoCount = 0);
 
     public class ProductStore
     {
-        private static readonly string[] SpeciesList =
-        [
-            "Гемитеконникс", "Эублефар", "Бананоед", "Фельзума", "Королевский питон",
-            "Бородатая агама", "Маисовый полоз", "Йеменский хамелеон", "Королевская змея",
-            "Токи", "Нефрус", "Черепахи"
-        ];
-
-        private static readonly string[] CityList = ["Москва", "Санкт-Петербург", "Казань", "Екатеринбург", "Новосибирск", "Краснодар"];
-
-        public List<Seller> Sellers { get; } =
-        [
-            new(1, "Игорь", "Москва", "Развожу гемитеконниксов и эублефаров седьмой год. Все животные выращены у меня, кормлю качественными кормами, ветеринар рядом. Помогу с выбором и советом по содержанию.", 2020),
-            new(2, "Мария", "Санкт-Петербург", "Небольшой домашний питомник эублефаров и бананоедов. Каждый малыш с паспортом и фото с рождения. Отправляю по всей России надёжными перевозчиками.", 2021),
-            new(3, "Питомник HansoGecko", "Казань", "Профессиональный питомник гекконов: фельзумы, токи, нефрус. Работаем с 2018 года, более 200 успешных сделок. Даём гарантию здоровья на 30 дней и сопровождаем новичков.", 2018),
-            new(4, "Ольга", "Екатеринбург", "Развожу хамелеонов и агам уже пять лет. Йеменские хамелеоны моего разведения, приручены к рукам. Подскажу по обустройству террариума под ключ.", 2021),
-            new(5, "Алексей", "Новосибирск", "Коллекционный развод питонов и полозов. Специализируюсь на редких морфах королевского питона. Обмен с доплатой рассмотрю, отправка только с термосумкой.", 2019),
-            new(6, "Дмитрий", "Краснодар", "Агамы и агамоводство: бородатые, круглоголовые, водяные. Свой инсектарий, свежие корма круглый год. Возможна доставка по югу России.", 2022),
-            new(7, "Светлана", "Москва", "Черепахи — моя страсть. Среднеазиатские, бирманские, водяные. Помогу с оформлением документов и первичным осмотром у герпетолога.", 2020),
-            new(8, "Питомник GeckoHouse", "Санкт-Петербург", "GeckoHouse — семейный питомник. Эублефары, маисовые полозы, королевские змеи. Ведро с малышами каждый сезон. Отзывы и фото родителей по запросу.", 2019)
-        ];
-
-        public List<DemoProduct> Products { get; } = [];
-
+        private readonly MarketplaceApi _api;
+        private readonly AccountState _account;
         private readonly HashSet<int> _favorites = [];
 
+        public ProductStore(MarketplaceApi api, AccountState account)
+        {
+            _api = api;
+            _account = account;
+        }
+
+        public List<Seller> Sellers { get; } = [];
+        public List<DemoProduct> Products { get; } = [];
+        public string? LastError { get; private set; }
         public event Action? Changed;
 
-        public ProductStore()
+        public void SetError(string message)
         {
-            for (var i = 1; i <= 30; i++)
-            {
-                var species = SpeciesList[(i - 1) % SpeciesList.Length];
-                var snake = IsSnake(species);
-
-                Products.Add(new DemoProduct(
-                    i,
-                    species,
-                    "Normal",
-                    Price: 3000 + i * 250,
-                    City: CityList[(i - 1) % CityList.Length],
-                    Address: $"г. {CityList[(i - 1) % CityList.Length]}, ул. Пушкина, д. {i}",
-                    Sex: i % 2 == 0 ? "Самка" : "Самец",
-                    Age: $"{1 + i % 5} мес",
-                    Description: "Уникальные гены от проверенных производителей. Питомник HansoGeckon",
-                    HatchDate: DateTime.Today.AddDays(-(25 + i * 19)),
-                    Diet: DietFor(species, i),
-                    Breeding: i % 2 == 0 ? "Собственное" : "Несобственное",
-                    Shipping: i % 3 == 0 ? "Только самовывоз" : "Есть отправка",
-                    Exchange: i % 4 == 0 ? "Нет" : "Есть",
-                    Weight: (snake ? 120 + i * 30 : 35 + i * 7).ToString(),
-                    Published: DateTime.Today.AddDays(-(i % 21)),
-                    SellerId: 1 + (i - 1) % Sellers.Count));
-
-                if (i <= 16)
-                {
-                    _favorites.Add(i);
-                }
-            }
+            LastError = message;
+            Changed?.Invoke();
         }
-
-        private static readonly string[] SnakeSpeciesList = ["Королевский питон", "Маисовый полоз", "Королевская змея"];
-        private static readonly string[] SnakeDiets = ["Крыса", "Мышь", "Птица", "Другое"];
-        private static readonly string[] LizardDiets = ["Насекомые", "Пюре"];
-
-        private static bool IsSnake(string species) => SnakeSpeciesList.Contains(species);
-
-        private static string DietFor(string species, int i) => species switch
-        {
-            var s when IsSnake(s) => SnakeDiets[i % SnakeDiets.Length],
-            "Черепахи" => "Другое",
-            _ => LizardDiets[i % LizardDiets.Length]
-        };
-
-        public bool IsFavorite(int id) => _favorites.Contains(id);
 
         public int FavoriteCount => Products.Count(p => _favorites.Contains(p.Id));
-
+        public bool IsFavorite(int id) => _favorites.Contains(id);
         public List<DemoProduct> GetFavorites() => Products.Where(p => _favorites.Contains(p.Id)).ToList();
-
         public DemoProduct? Get(int id) => Products.FirstOrDefault(p => p.Id == id);
-
         public Seller? GetSeller(int id) => Sellers.FirstOrDefault(s => s.Id == id);
-
         public List<DemoProduct> GetBySeller(int sellerId) => Products.Where(p => p.SellerId == sellerId).ToList();
+        public DemoProduct? GetBySpecies(string species) => Products.FirstOrDefault(p => p.Species == species && p.PhotoUrl is not null);
 
-        public DemoProduct Add(DemoProduct product)
+        public async Task LoadListingsAsync()
         {
-            var id = Products.Count == 0 ? 1 : Products.Max(p => p.Id) + 1;
-            var saved = product with { Id = id, Published = product.Published ?? DateTime.Today };
-            Products.Add(saved);
+            LastError = null;
+            try
+            {
+                var listings = await _api.GetAllListingsAsync(_account.IsLoggedIn ? _account.AccessToken : null);
+                Products.Clear();
+                Sellers.Clear();
+                _favorites.Clear();
+                foreach (var listing in listings)
+                {
+                    AddOrUpdate(listing);
+                }
+            }
+            catch (Exception ex) when (ex is HttpRequestException or MarketplaceApiException)
+            {
+                LastError = ex is HttpRequestException
+                    ? "Не удалось подключиться к серверу. Проверьте, что backend запущен."
+                    : ex.Message;
+                Products.Clear();
+                Sellers.Clear();
+                _favorites.Clear();
+            }
             Changed?.Invoke();
-            return saved;
         }
 
-        public void Update(DemoProduct product)
+        public async Task LoadListingAsync(int id)
         {
-            var index = Products.FindIndex(p => p.Id == product.Id);
-            if (index < 0)
+            LastError = null;
+            try
             {
-                return;
+                AddOrUpdate(await _api.GetListingAsync(id, _account.IsLoggedIn ? _account.AccessToken : null));
             }
+            catch (Exception ex) when (ex is HttpRequestException or MarketplaceApiException)
+            {
+                LastError = ex is HttpRequestException
+                    ? "Не удалось подключиться к серверу. Проверьте, что backend запущен."
+                    : ex.Message;
+            }
+            Changed?.Invoke();
+        }
 
-            Products[index] = product;
+        public async Task LoadMyListingsAsync()
+        {
+            LastError = null;
+            try
+            {
+                var response = await _api.GetMyListingsAsync(_account.AccessToken);
+                Products.Clear();
+                foreach (var listing in response)
+                {
+                    AddOrUpdate(listing);
+                }
+            }
+            catch (Exception ex) when (ex is HttpRequestException or MarketplaceApiException)
+            {
+                LastError = ex is HttpRequestException
+                    ? "Не удалось подключиться к серверу. Проверьте, что backend запущен."
+                    : ex.Message;
+                Products.Clear();
+            }
+            Changed?.Invoke();
+        }
+
+        public async Task LoadSellerAsync(int sellerId)
+        {
+            LastError = null;
+            try
+            {
+                var user = await _api.GetSellerAsync(sellerId);
+                SetSeller(user);
+                var listings = await _api.GetSellerListingsAsync(sellerId);
+                Products.RemoveAll(p => p.SellerId == sellerId);
+                foreach (var listing in listings) AddOrUpdate(listing);
+            }
+            catch (Exception ex) when (ex is HttpRequestException or MarketplaceApiException)
+            {
+                LastError = ex is HttpRequestException
+                    ? "Не удалось подключиться к серверу. Проверьте, что backend запущен."
+                    : ex.Message;
+            }
+            Changed?.Invoke();
+        }
+
+        public async Task<DemoProduct> SaveAsync(DemoProduct product, string? photoData = null)
+        {
+            var request = new ListingRequest
+            {
+                Species = product.Species,
+                Morph = product.Morph,
+                Price = product.Price,
+                City = product.City,
+                Address = product.Address,
+                Sex = SexCode(product.Sex),
+                HatchDate = product.HatchDate.ToString("yyyy-MM-dd"),
+                Diet = product.Diet ?? "",
+                Breeding = product.Breeding ?? "",
+                Shipping = product.Shipping ?? "",
+                Exchange = product.Exchange ?? "",
+                WeightGrams = int.TryParse(product.Weight, out var weight) ? weight : null,
+                Description = product.Description
+            };
+            var saved = product.Id == 0
+                ? await _api.CreateListingAsync(request, _account.AccessToken)
+                : await _api.UpdateListingAsync(product.Id, request, _account.AccessToken);
+            if (!string.IsNullOrWhiteSpace(photoData))
+            {
+                await _api.UploadListingImageAsync(saved.Id, photoData, _account.AccessToken);
+            }
+            AddOrUpdate(saved);
+            Changed?.Invoke();
+            return ToProduct(saved);
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            await _api.DeleteListingAsync(id, _account.AccessToken);
+            Delete(id);
+        }
+
+        public async Task ToggleFavoriteAsync(int id)
+        {
+            if (!_account.IsLoggedIn)
+            {
+                throw new MarketplaceApiException("Войдите в аккаунт, чтобы сохранять избранное.");
+            }
+            if (_favorites.Contains(id))
+            {
+                await _api.RemoveFavoriteAsync(id, _account.AccessToken);
+                _favorites.Remove(id);
+            }
+            else
+            {
+                await _api.AddFavoriteAsync(id, _account.AccessToken);
+                _favorites.Add(id);
+            }
+            Changed?.Invoke();
+        }
+
+        public async Task LoadFavoritesAsync()
+        {
+            _favorites.Clear();
+            foreach (var favorite in await _api.GetFavoritesAsync(_account.AccessToken))
+            {
+                AddOrUpdate(favorite.Listing);
+                _favorites.Add(favorite.Listing.Id);
+            }
+            Changed?.Invoke();
+        }
+
+        private void AddOrUpdate(ListingDto listing)
+        {
+            var product = ToProduct(listing);
+            var index = Products.FindIndex(p => p.Id == product.Id);
+            if (index < 0) Products.Add(product);
+            else Products[index] = product;
+            if (listing.IsFavorite) _favorites.Add(listing.Id);
+
+            var user = listing.Seller;
+            SetSeller(user);
+        }
+
+        private void SetSeller(UserDto user)
+        {
+            var seller = Sellers.FirstOrDefault(s => s.Id == user.Id);
+            if (seller is null)
+            {
+                Sellers.Add(new Seller(user.Id, SellerName(user), user.City, user.Bio, user.DateJoined.Year)
+                {
+                    PhotoUrl = user.Photo
+                });
+            }
+            else
+            {
+                seller.Name = SellerName(user);
+                seller.City = user.City;
+                seller.Bio = user.Bio;
+                seller.PhotoUrl = user.Photo;
+            }
+        }
+
+        private static DemoProduct ToProduct(ListingDto listing)
+        {
+            var hatch = listing.HatchDate?.Date ?? DateTime.Today;
+            var months = listing.Age ?? Math.Max(0, (int)((DateTime.Today - hatch).TotalDays / 30.4));
+            var age = listing.HatchDate is null ? "—" : listing.HatchDateApprox ? $"≈ {months} мес" : $"{months} мес";
+            return new DemoProduct(listing.Id, listing.Species, listing.Morph, listing.Price, listing.City,
+                listing.Address, SexLabel(listing.Sex), age, listing.Description, hatch, listing.Diet,
+                listing.Breeding, listing.Shipping, listing.Exchange, listing.WeightGrams?.ToString(),
+                listing.CreatedAt, listing.Seller.Id, listing.Images.OrderBy(i => i.Position).FirstOrDefault()?.Image,
+                listing.Images.Count);
+        }
+
+        private static string SellerName(UserDto user) =>
+            string.IsNullOrWhiteSpace(user.FirstName) ? user.Username : user.FirstName;
+
+        private static string SexLabel(string sex) => sex switch
+        {
+            "male" => "Самец",
+            "female" => "Самка",
+            "incubation-female" => "Инкубация под самку",
+            "incubation-male" => "Инкубация под самца",
+            _ => "Неопределённо"
+        };
+
+        private static string SexCode(string sex) => sex switch
+        {
+            "Самец" => "male",
+            "Самка" => "female",
+            "Инкубация под самку" => "incubation-female",
+            "Инкубация под самца" => "incubation-male",
+            _ => "unknown"
+        };
+
+        public void Delete(int id)
+        {
+            Products.RemoveAll(p => p.Id == id);
+            _favorites.Remove(id);
             Changed?.Invoke();
         }
 
         public void UpdateSellerProfile(int sellerId, string bio, string? photoUrl, string city, string name, bool removePhoto = false)
         {
             var seller = GetSeller(sellerId);
-            if (seller is null)
-            {
-                return;
-            }
-
+            if (seller is null) return;
             seller.Bio = bio;
-            if (!string.IsNullOrWhiteSpace(name))
-            {
-                seller.Name = name.Trim();
-            }
-
-            if (!string.IsNullOrWhiteSpace(city))
-            {
-                seller.City = city.Trim();
-            }
-
-            if (removePhoto)
-            {
-                seller.PhotoUrl = null;
-            }
-            else if (photoUrl is not null)
-            {
-                seller.PhotoUrl = photoUrl;
-            }
-
-            Changed?.Invoke();
-        }
-
-        public void ToggleFavorite(int id)
-        {
-            if (!_favorites.Add(id))
-            {
-                _favorites.Remove(id);
-            }
-
-            Changed?.Invoke();
-        }
-
-        public void Delete(int id)
-        {
-            Products.RemoveAll(p => p.Id == id);
-            _favorites.Remove(id);
+            if (!string.IsNullOrWhiteSpace(name)) seller.Name = name.Trim();
+            if (!string.IsNullOrWhiteSpace(city)) seller.City = city.Trim();
+            if (removePhoto) seller.PhotoUrl = null;
+            else if (photoUrl is not null) seller.PhotoUrl = photoUrl;
             Changed?.Invoke();
         }
     }

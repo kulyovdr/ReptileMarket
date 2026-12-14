@@ -7,7 +7,7 @@
 <AuthCard Title="Войти в аккаунт">
     <form class="auth-form" @onsubmit="HandleSubmit" @onsubmit:preventDefault>
         <div class="form-field">
-            <label for="login-identifier">Логин/Почта</label>
+            <label for="login-identifier">Логин</label>
             <input id="login-identifier" type="text" @bind="Identifier" autocomplete="username" />
         </div>
 
@@ -16,7 +16,11 @@
             <input id="login-password" type="password" @bind="Password" autocomplete="current-password" />
         </div>
 
-        <button type="submit" class="btn btn-primary auth-submit">Войти</button>
+        @if (!string.IsNullOrWhiteSpace(Error))
+        {
+            <p class="empty-state" role="alert">@Error</p>
+        }
+        <button type="submit" class="btn btn-primary auth-submit" disabled="@Busy">@(Busy ? "Входим…" : "Войти")</button>
     </form>
 </AuthCard>
 
@@ -24,9 +28,25 @@
     private string Identifier { get; set; } = string.Empty;
     private string Password { get; set; } = string.Empty;
 
-    private void HandleSubmit()
+    private bool Busy;
+    private string? Error;
+
+    private async Task HandleSubmit()
     {
-        Account.Login(string.IsNullOrWhiteSpace(Identifier) ? "Гость" : Identifier);
-        Navigation.NavigateTo("/");
+        Busy = true;
+        Error = null;
+        try
+        {
+            await Account.LoginAsync(Identifier.Trim(), Password);
+            Navigation.NavigateTo("/");
+        }
+        catch (Exception ex) when (ex is MarketplaceApiException or HttpRequestException)
+        {
+            Error = ex is HttpRequestException ? "Не удалось подключиться к серверу." : ex.Message;
+        }
+        finally
+        {
+            Busy = false;
+        }
     }
 }

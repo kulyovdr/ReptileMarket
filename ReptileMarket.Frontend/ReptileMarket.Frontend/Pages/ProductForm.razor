@@ -229,6 +229,10 @@
                 <button class="btn btn-outline" type="button" @onclick="OnDelete">Удалить</button>
             }
         </div>
+        @if (!string.IsNullOrWhiteSpace(Error))
+        {
+            <p class="empty-state" role="alert">@Error</p>
+        }
     </div>
 </div>
 
@@ -262,6 +266,8 @@
     private int PhotoPage = 1;
 
     private string PhotoUrl { get; set; } = string.Empty;
+    private string? Error;
+    private bool Saving;
 
     private async Task OnPhotoSelected(InputFileChangeEventArgs e)
     {
@@ -380,8 +386,9 @@
         }
     }
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
+        await Account.RestoreSessionAsync();
         if (!Account.IsLoggedIn)
         {
             Navigation.NavigateTo("/login");
@@ -390,7 +397,8 @@
 
         if (IsEdit)
         {
-            var product = Store.Get(Id!.Value);
+            await Store.LoadListingAsync(Id!.Value);
+            var product = Store.Get(Id.Value);
             if (product is null)
             {
                 Navigation.NavigateTo("/my-products");
@@ -409,6 +417,7 @@
             Shipping = product.Shipping ?? string.Empty;
             Exchange = product.Exchange ?? string.Empty;
             Weight = product.Weight ?? string.Empty;
+            PhotoUrl = product.PhotoUrl ?? string.Empty;
         }
     }
 
@@ -465,66 +474,58 @@
         Navigation.NavigateTo("/my-products");
     }
 
-    private void OnSave()
+    private async Task OnSave()
     {
+        if (Saving) return;
+        Saving = true;
+        Error = null;
         var hatch = HatchDate ?? DateTime.Today;
         var sex = SexLabelFromCode(Sex);
 
-        if (IsEdit)
+        try
         {
-            var existing = Store.Get(Id!.Value);
-            if (existing is null)
-            {
-                Navigation.NavigateTo("/my-products");
-                return;
-            }
-
-            Store.Update(existing with
-            {
-                Species = Species,
-                Morph = Morph,
-                Price = Price ?? 0,
-                City = CityFromAddress(Address),
-                Address = Address,
-                Sex = sex,
-                Description = Description,
-                HatchDate = hatch,
-                Diet = TrimToNull(Diet),
-                Breeding = TrimToNull(Breeding),
-                Shipping = TrimToNull(Shipping),
-                Exchange = TrimToNull(Exchange),
-                Weight = TrimToNull(Weight)
-            });
-
-            Navigation.NavigateTo($"/my-product/{Id}");
-            return;
+            var product = new DemoProduct(
+                Id ?? 0,
+                Species,
+                Morph,
+                Price ?? 0,
+                CityFromAddress(Address),
+                Address,
+                sex,
+                AgeFromHatch(HatchDate, HatchApprox),
+                Description,
+                hatch,
+                TrimToNull(Diet),
+                TrimToNull(Breeding),
+                TrimToNull(Shipping),
+                TrimToNull(Exchange),
+                TrimToNull(Weight));
+            var saved = await Store.SaveAsync(product, PhotoUrl);
+            Navigation.NavigateTo($"/my-product/{saved.Id}");
         }
-
-        var saved = Store.Add(new DemoProduct(
-            0,
-            Species,
-            Morph,
-            Price ?? 0,
-            CityFromAddress(Address),
-            Address,
-            sex,
-            AgeFromHatch(HatchDate, HatchApprox),
-            Description,
-            hatch,
-            TrimToNull(Diet),
-            TrimToNull(Breeding),
-            TrimToNull(Shipping),
-            TrimToNull(Exchange),
-            TrimToNull(Weight)));
-
-        Navigation.NavigateTo($"/my-product/{saved.Id}");
+        catch (Exception ex) when (ex is MarketplaceApiException or HttpRequestException)
+        {
+            Error = ex is HttpRequestException ? "Не удалось подключиться к серверу." : ex.Message;
+        }
+        finally
+        {
+            Saving = false;
+        }
     }
 
-    private void OnDelete()
+    private async Task OnDelete()
     {
         if (Id.HasValue)
         {
-            Store.Delete(Id.Value);
+            try
+            {
+                await Store.DeleteAsync(Id.Value);
+            }
+            catch (Exception ex) when (ex is MarketplaceApiException or HttpRequestException)
+            {
+                Error = ex is HttpRequestException ? "Не удалось подключиться к серверу." : ex.Message;
+                return;
+            }
         }
 
         Navigation.NavigateTo("/my-products");

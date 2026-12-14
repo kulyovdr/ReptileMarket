@@ -12,10 +12,13 @@ namespace ReptileMarket.Frontend
             builder.RootComponents.Add<App>("#app");
             builder.RootComponents.Add<HeadOutlet>("head::after");
 
-            builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
-            builder.Services.AddSingleton<AccountState>();
-            builder.Services.AddSingleton<ProductStore>();
-            builder.Services.AddSingleton<ChatStore>();
+            var apiBaseAddress = builder.Configuration["BackendApiBaseUrl"] ?? "http://localhost:8000/";
+            builder.Services.AddScoped(_ => new HttpClient { BaseAddress = new Uri(apiBaseAddress) });
+            builder.Services.AddScoped<AuthSession>();
+            builder.Services.AddScoped<MarketplaceApi>();
+            builder.Services.AddScoped<AccountState>();
+            builder.Services.AddScoped<ProductStore>();
+            builder.Services.AddScoped<ChatStore>();
 
             await builder.Build().RunAsync();
         }

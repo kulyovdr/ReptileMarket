@@ -1,4 +1,5 @@
 ﻿@page "/"
+@inject ProductStore Store
 
 <PageTitle>ReptileMarket</PageTitle>
 
@@ -17,8 +18,14 @@
         <div class="cat-grid @(Expanded ? "cat-grid-expanded" : "")">
             @foreach (var category in VisibleCategories)
             {
+                var photoUrl = Store.GetBySpecies(category.Name)?.PhotoUrl;
                 <a class="cat-card" href="@($"/catalog?species={Uri.EscapeDataString(category.Name)}")">
-                    <div class="cat-photo"></div>
+                    <div class="cat-photo">
+                        @if (!string.IsNullOrWhiteSpace(photoUrl))
+                        {
+                            <img src="@photoUrl" alt="@category.Name" loading="lazy" />
+                        }
+                    </div>
                     <span class="cat-name">@category.Name</span>
                 </a>
             }
@@ -36,6 +43,8 @@
     private record Category(string Name, string Slug);
 
     private bool Expanded { get; set; }
+
+    protected override async Task OnInitializedAsync() => await Store.LoadListingsAsync();
 
     private IEnumerable<Category> VisibleCategories =>
         Expanded ? Categories : Categories.Take(8);

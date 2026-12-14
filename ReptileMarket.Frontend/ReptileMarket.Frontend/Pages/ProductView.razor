@@ -12,7 +12,7 @@
     @if (Product is null)
     {
         <p class="empty-state">
-            Товар не найден.
+            @(Store.LastError ?? "Товар не найден.")
             <a class="empty-state-link" href="@BackHref">@BackText</a>
         </p>
     }
@@ -62,15 +62,25 @@
             <div class="pform-top">
                 <div class="pv-left">
                     <div class="pform-photo" @key="PhotoPage">
-                        <span class="pform-photo-label">Photo</span>
-                        <div class="pform-photo-pages">
-                            @for (var page = 1; page <= 4; page++)
-                            {
-                                var pageNumber = page;
-                                <button class="pform-page @(pageNumber == PhotoPage ? "active" : "")"
-                                        type="button" @onclick="() => PhotoPage = pageNumber">@pageNumber</button>
-                            }
-                        </div>
+                        @if (!string.IsNullOrWhiteSpace(Product.PhotoUrl))
+                        {
+                            <img class="pform-photo-img" src="@Product.PhotoUrl" alt="@($"{Product.Species} {Product.Morph}")" />
+                        }
+                        @if (string.IsNullOrWhiteSpace(Product.PhotoUrl))
+                        {
+                            <span class="pform-photo-label">Photo</span>
+                        }
+                        @if (Product.PhotoCount > 2)
+                        {
+                            <div class="pform-photo-pages">
+                                @for (var page = 1; page <= Product.PhotoCount; page++)
+                                {
+                                    var pageNumber = page;
+                                    <button class="pform-page @(pageNumber == PhotoPage ? "active" : "")"
+                                            type="button" @onclick="() => PhotoPage = pageNumber">@pageNumber</button>
+                                }
+                            </div>
+                        }
                     </div>
 
                     <div class="pv-description">@Product.Description</div>
@@ -199,20 +209,27 @@
         _ => "К избранному"
     };
 
-    protected override void OnInitialized()
+    protected override async Task OnParametersSetAsync()
     {
         Mine = Navigation.ToBaseRelativePath(Navigation.Uri).StartsWith("my-product", StringComparison.OrdinalIgnoreCase);
-        Store.Changed += OnStoreChanged;
+        await Store.LoadListingAsync(Id);
     }
+
+    protected override void OnInitialized() => Store.Changed += OnStoreChanged;
 
     private void OnStoreChanged()
     {
         _ = InvokeAsync(StateHasChanged);
     }
 
-    private void ToggleFavorite()
+    private async Task ToggleFavorite()
     {
-        Store.ToggleFavorite(Id);
+        if (!Account.IsLoggedIn)
+        {
+            Navigation.NavigateTo("/login");
+            return;
+        }
+        await Store.ToggleFavoriteAsync(Id);
     }
 
     private void GoToSeller()
@@ -223,7 +240,7 @@
         }
     }
 
-    private void WriteSeller()
+    private async Task WriteSeller()
     {
         if (!Account.IsLoggedIn)
         {
@@ -231,18 +248,28 @@
             return;
         }
 
-        var seller = Seller;
-        var chat = Chats.Chats.FirstOrDefault(c => c.ProductId == Id)
-            ?? Chats.GetOrCreate(Chats.Chats.Count == 0 ? 1 : Chats.Chats.Max(c => c.Id) + 1,
-                seller?.Name ?? "Продавец", Product!.Species, Id);
-
-        Navigation.NavigateTo($"/chats/{chat.Id}");
+        try
+        {
+            var chat = await Chats.GetOrCreateAsync(Id);
+            Navigation.NavigateTo($"/chats/{chat.Id}");
+        }
+        catch (Exception ex) when (ex is MarketplaceApiException or HttpRequestException)
+        {
+            Store.SetError(ex.Message);
+        }
     }
 
-    private void DeleteProduct()
+    private async Task DeleteProduct()
     {
-        Store.Delete(Id);
-        Navigation.NavigateTo("/my-products");
+        try
+        {
+            await Store.DeleteAsync(Id);
+            Navigation.NavigateTo("/my-products");
+        }
+        catch (Exception ex) when (ex is MarketplaceApiException or HttpRequestException)
+        {
+            Store.SetError(ex.Message);
+        }
     }
 
     private void GoBack()

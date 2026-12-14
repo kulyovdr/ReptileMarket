@@ -1,6 +1,7 @@
-@implements IDisposable
+@implements IAsyncDisposable
 @inject AccountState Account
 @inject ProductStore Store
+@inject ChatStore Chats
 @inject IJSRuntime JS
 @inject NavigationManager Navigation
 
@@ -60,10 +61,17 @@
             @if (Account.IsLoggedIn)
             {
                 <a class="header-avatar" href="/profile" aria-label="Аккаунт">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <circle cx="12" cy="8" r="4.2" />
-                        <path d="M3.5 21.2c.5-4.6 4-7.2 8.5-7.2s8 2.6 8.5 7.2c.05.5-.35.8-.85.8h-15.3c-.5 0-.9-.3-.85-.8z" />
-                    </svg>
+                    @if (!string.IsNullOrWhiteSpace(Account.PhotoUrl))
+                    {
+                        <img src="@Account.PhotoUrl" alt="Фото профиля" />
+                    }
+                    else
+                    {
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="8" r="4.2" />
+                            <path d="M3.5 21.2c.5-4.6 4-7.2 8.5-7.2s8 2.6 8.5 7.2c.05.5-.35.8-.85.8h-15.3c-.5 0-.9-.3-.85-.8z" />
+                        </svg>
+                    }
                 </a>
             }
             else
@@ -115,6 +123,10 @@
                             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                         </svg>
                         Чаты
+                        @if (Chats.UnreadChatCount > 0)
+                        {
+                            <span class="nav-badge">@Chats.UnreadChatCount</span>
+                        }
                     </NavLink>
                 }
                 <NavLink class="nav-link" href="/morphopedia">
@@ -145,20 +157,23 @@
     private ElementReference _navEl;
     private ElementReference _navLeftEl;
     private ElementReference _navRightEl;
-
-    protected override void OnInitialized()
-    {
-        Account.Changed += OnAccountChanged;
-        Store.Changed += OnStoreChanged;
-        Navigation.LocationChanged += OnLocationChanged;
-        SyncSearchFromUrl();
-    }
+    private CancellationTokenSource? _chatPollingCancellation;
+    private Task? _chatPollingTask;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
         {
             await JS.InvokeVoidAsync("rmNavArrows", _navEl, _navLeftEl, _navRightEl);
+            if (await Account.RestoreSessionAsync())
+            {
+                await Store.LoadListingsAsync();
+                if (_chatPollingTask is null)
+                {
+                    await Chats.LoadChatsAsync();
+                    StartChatPolling();
+                }
+            }
         }
     }
 
@@ -244,7 +259,20 @@
 
     private void OnAccountChanged()
     {
-        _ = InvokeAsync(StateHasChanged);
+        _ = InvokeAsync(async () =>
+        {
+            if (Account.IsLoggedIn)
+            {
+                await Chats.LoadChatsAsync();
+                StartChatPolling();
+            }
+            else
+            {
+                StopChatPolling();
+                Chats.Clear();
+            }
+            StateHasChanged();
+        });
     }
 
     private void OnStoreChanged()
@@ -252,10 +280,62 @@
         _ = InvokeAsync(StateHasChanged);
     }
 
-    public void Dispose()
+    private void OnChatsChanged()
     {
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    private void StartChatPolling()
+    {
+        if (_chatPollingTask is { IsCompleted: false }) return;
+        _chatPollingCancellation = new CancellationTokenSource();
+        _chatPollingTask = PollChatsAsync(_chatPollingCancellation.Token);
+    }
+
+    private void StopChatPolling() => _chatPollingCancellation?.Cancel();
+
+    private async Task PollChatsAsync(CancellationToken cancellationToken)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(2));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(cancellationToken))
+            {
+                if (!Account.IsLoggedIn) return;
+                await Chats.LoadChatsAsync();
+            }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        StopChatPolling();
+        if (_chatPollingTask is not null)
+        {
+            try
+            {
+                await _chatPollingTask;
+            }
+            catch (OperationCanceledException)
+            {
+            }
+        }
+        _chatPollingCancellation?.Dispose();
         Account.Changed -= OnAccountChanged;
         Store.Changed -= OnStoreChanged;
+        Chats.Changed -= OnChatsChanged;
         Navigation.LocationChanged -= OnLocationChanged;
+    }
+
+    protected override void OnInitialized()
+    {
+        Account.Changed += OnAccountChanged;
+        Store.Changed += OnStoreChanged;
+        Chats.Changed += OnChatsChanged;
+        Navigation.LocationChanged += OnLocationChanged;
+        SyncSearchFromUrl();
     }
 }

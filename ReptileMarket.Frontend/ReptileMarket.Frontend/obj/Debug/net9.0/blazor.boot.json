@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "ReptileMarket.Frontend",
   "resources": {
-    "hash": "sha256-EkNeX114AjiicZysgN5EEIOebr/dWxOfDsyBz6nkTsg=",
+    "hash": "sha256-+gbEAo3tS3J0kP3438ROyDguiXBrh+Aunl7y5yeqSpY=",
     "fingerprinting": {
       "Microsoft.AspNetCore.Authorization.pado7zd8rj.wasm": "Microsoft.AspNetCore.Authorization.wasm",
       "Microsoft.AspNetCore.Components.3i0p4bdcj3.wasm": "Microsoft.AspNetCore.Components.wasm",
@@ -195,23 +195,23 @@
       "netstandard.6wxbr1mb3t.wasm": "netstandard.wasm",
       "System.Private.CoreLib.9eoff74qmr.wasm": "System.Private.CoreLib.wasm",
       "dotnet.js": "dotnet.js",
-      "dotnet.native.1t8lwibe0f.js": "dotnet.native.js",
-      "dotnet.native.ngy2llg0wq.wasm": "dotnet.native.wasm",
-      "dotnet.runtime.33y5wagaqd.js": "dotnet.runtime.js",
+      "dotnet.native.6sals8nuk0.js": "dotnet.native.js",
+      "dotnet.native.zzmgzj9wb3.wasm": "dotnet.native.wasm",
+      "dotnet.runtime.8ha609180a.js": "dotnet.runtime.js",
       "icudt_CJK.tjcz0u77k5.dat": "icudt_CJK.dat",
       "icudt_EFIGS.tptq2av103.dat": "icudt_EFIGS.dat",
       "icudt_no_CJK.lfu7j35m59.dat": "icudt_no_CJK.dat",
-      "ReptileMarket.Frontend.ysx0m9w81i.wasm": "ReptileMarket.Frontend.wasm",
-      "ReptileMarket.Frontend.wqc6wyow0u.pdb": "ReptileMarket.Frontend.pdb"
+      "ReptileMarket.Frontend.4ustdeqd2u.wasm": "ReptileMarket.Frontend.wasm",
+      "ReptileMarket.Frontend.4hzxbfvhq5.pdb": "ReptileMarket.Frontend.pdb"
     },
     "jsModuleNative": {
-      "dotnet.native.1t8lwibe0f.js": "sha256-1feL7t30WjATvx7ccZ3reeAWcqfCss+zjzIz7J+TVuI="
+      "dotnet.native.6sals8nuk0.js": "sha256-KipEmnHVPv346PS6vLFDZJg+YeG/D3UYlHI9udpKOiQ="
     },
     "jsModuleRuntime": {
-      "dotnet.runtime.33y5wagaqd.js": "sha256-MbxvjQiLd0brZSb4DHed2hQtAF5pbvZt/KJigzjZ70w="
+      "dotnet.runtime.8ha609180a.js": "sha256-dLGiRHXW5dihGFbVNpFTz1UieVuaSP9FlFdtk0cxQFo="
     },
     "wasmNative": {
-      "dotnet.native.ngy2llg0wq.wasm": "sha256-98MkTi1v3jkQVitwgaAKa17PiWVOcvvHSeqk9GicAag="
+      "dotnet.native.zzmgzj9wb3.wasm": "sha256-kWgios95+ALdV18qJt0zxX9zENxbF8ifBfdPhb9Vkqw="
     },
     "icu": {
       "icudt_CJK.tjcz0u77k5.dat": "sha256-SZLtQnRc0JkwqHab0VUVP7T3uBPSeYzxzDnpxPpUnHk=",
@@ -412,14 +412,17 @@
       "WindowsBase.ll5jdkzi4l.wasm": "sha256-568Y3yUiAkmTiVnZz2LPdlSOGDGMoH3CbBN4t61f1jg=",
       "mscorlib.6ezbo6ix47.wasm": "sha256-EihbmmHyEvHbCXZ4SOBvS3p/Xoj6k56xHlC7wbC3ank=",
       "netstandard.6wxbr1mb3t.wasm": "sha256-qsCpIsv1PQuJuKL7N9mLyODsTES4nqW/9NuGQ3FtWN8=",
-      "ReptileMarket.Frontend.ysx0m9w81i.wasm": "sha256-IkURYWKKVzRpZK3lFC8h6RYHcSxWqBuR4RB9zAt8NPM="
+      "ReptileMarket.Frontend.4ustdeqd2u.wasm": "sha256-xMPNRKabjxXDBSZM2PKWdcHNNFXtE46dwB+CylNH+WQ="
     },
     "pdb": {
-      "ReptileMarket.Frontend.wqc6wyow0u.pdb": "sha256-+BEk+Vy/GGmZ6NbZbCc9IdHDDyLUdan9EHO7tOanaUM="
+      "ReptileMarket.Frontend.4hzxbfvhq5.pdb": "sha256-KBdLrc8gsJeDjCXmHz0oGpQZJglkLg6j225duw6V9Ek="
     }
   },
   "cacheBootResources": true,
   "debugLevel": -1,
+  "appsettings": [
+    "../appsettings.json"
+  ],
   "globalizationMode": "sharded",
   "extensions": {
     "blazor": {}

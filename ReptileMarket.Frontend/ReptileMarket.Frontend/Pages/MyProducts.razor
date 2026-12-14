@@ -15,7 +15,7 @@
     @if (Products.Count == 0)
     {
         <p class="empty-state">
-            У вас ещё нет товаров. <a class="empty-state-link" href="/create-product">Хотите создать?</a>
+            @(Error ?? Store.LastError ?? "У вас ещё нет товаров.") <a class="empty-state-link" href="/create-product">Хотите создать?</a>
         </p>
     }
     else
@@ -25,6 +25,10 @@
             {
                 <div class="product-card clickable" @onclick='() => Navigation.NavigateTo($"/my-product/{product.Id}")'>
                     <div class="product-photo">
+                        @if (!string.IsNullOrWhiteSpace(product.PhotoUrl))
+                        {
+                            <img class="product-image" src="@product.PhotoUrl" alt="@($"{product.Species} {product.Morph}")" loading="lazy" />
+                        }
                         <button class="product-edit" type="button" aria-label="Редактировать товар"
                                 @onclick:stopPropagation="true"
                                 @onclick='() => Navigation.NavigateTo($"/edit-product/{product.Id}")'>
@@ -34,7 +38,7 @@
                         </button>
                         <button class="product-delete" type="button" aria-label="Удалить товар"
                                 @onclick:stopPropagation="true"
-                                @onclick="() => Store.Delete(product.Id)">
+                                @onclick="() => Delete(product.Id)">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="3 6 5 6 21 6" />
                                 <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
@@ -77,18 +81,22 @@
     private List<DemoProduct> Products = [];
 
     private bool _previousDisabled = true;
-    private bool _nextDisabled;
+    private bool _nextDisabled => Products.Count <= 20;
 
-    protected override void OnInitialized()
+    private string? Error;
+
+    protected override async Task OnInitializedAsync()
     {
+        await Account.RestoreSessionAsync();
         if (!Account.IsLoggedIn)
         {
             Navigation.NavigateTo("/login");
             return;
         }
 
-        Refresh();
         Store.Changed += OnStoreChanged;
+        await Store.LoadMyListingsAsync();
+        Refresh();
     }
 
     private void Refresh()
@@ -100,6 +108,19 @@
     {
         Refresh();
         _ = InvokeAsync(StateHasChanged);
+    }
+
+    private async Task Delete(int id)
+    {
+        try
+        {
+            await Store.DeleteAsync(id);
+            Refresh();
+        }
+        catch (Exception ex) when (ex is MarketplaceApiException or HttpRequestException)
+        {
+            Error = ex.Message;
+        }
     }
 
     public void Dispose()

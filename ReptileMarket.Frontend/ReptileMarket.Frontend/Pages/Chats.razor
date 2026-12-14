@@ -14,7 +14,7 @@
     @if (Store.Chats.Count == 0)
     {
         <p class="empty-state">
-            У вас пока нет чатов. <a class="empty-state-link" href="/catalog">Перейти в каталог</a>
+            @(Store.LastError ?? "У вас пока нет чатов.") <a class="empty-state-link" href="/catalog">Перейти в каталог</a>
         </p>
     }
     else
@@ -43,6 +43,10 @@
                         </span>
                     </span>
                     <span class="chat-row-aside">
+                        @if (chat.UnreadCount > 0)
+                        {
+                            <span class="chat-unread-badge" aria-label="Непрочитанных сообщений: @chat.UnreadCount">@chat.UnreadCount</span>
+                        }
                         @if (last is not null)
                         {
                             <span class="chat-row-time">@ChatFormat.Time(last.Time)</span>
@@ -58,16 +62,18 @@
 @code {
     private List<Chat> Sorted = [];
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
+        await Account.RestoreSessionAsync();
         if (!Account.IsLoggedIn)
         {
             Navigation.NavigateTo("/login");
             return;
         }
 
-        Refresh();
         Store.Changed += OnStoreChanged;
+        await Store.LoadChatsAsync();
+        Refresh();
     }
 
     private void Refresh()

@@ -1,0 +1,8 @@
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\qa-build\Debug\net9.0\ReptileMarket.Frontend.csproj.AssemblyReference.cache
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\qa-build\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\qa-build\Debug\net9.0\ReptileMarket.Frontend.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\qa-build\Debug\net9.0\ReptileMarket.Frontend.AssemblyInfoInputs.cache
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\qa-build\Debug\net9.0\ReptileMarket.Frontend.AssemblyInfo.cs
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\qa-build\Debug\net9.0\ReptileMarket.Frontend.csproj.CoreCompileInputs.cache
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\qa-build\Debug\net9.0\ReptileMarket.Frontend.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\qa-build\Debug\net9.0\ReptileMarket.Frontend.sourcelink.json

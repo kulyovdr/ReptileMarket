@@ -1,6 +1,7 @@
 @page "/seller/{Id:int}"
 @implements IDisposable
 @inject ProductStore Store
+@inject AccountState Account
 @inject NavigationManager Navigation
 
 <PageTitle>@(Seller?.Name ?? "Продавец") — ReptileMarket</PageTitle>
@@ -47,10 +48,14 @@
                 {
                     <div class="product-card clickable" @onclick='() => Navigation.NavigateTo($"/product/{product.Id}?from=seller")'>
                         <div class="product-photo">
+                            @if (!string.IsNullOrWhiteSpace(product.PhotoUrl))
+                            {
+                                <img class="product-image" src="@product.PhotoUrl" alt="@($"{product.Species} {product.Morph}")" loading="lazy" />
+                            }
                             <button class="fav-favorite @(Store.IsFavorite(product.Id) ? "active" : "")" type="button"
                                     aria-label="@(Store.IsFavorite(product.Id) ? "Убрать из избранного" : "В избранное")"
                                     @onclick:stopPropagation="true"
-                                    @onclick="() => Store.ToggleFavorite(product.Id)">
+                                    @onclick="() => ToggleFavorite(product.Id)">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="@(Store.IsFavorite(product.Id) ? "currentColor" : "none")" stroke="currentColor" stroke-width="2">
                                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                                 </svg>
@@ -79,10 +84,11 @@
 
     private List<DemoProduct> Products = [];
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        Refresh();
         Store.Changed += OnStoreChanged;
+        await Store.LoadSellerAsync(Id);
+        Refresh();
     }
 
     private void Refresh()
@@ -94,6 +100,16 @@
     {
         Refresh();
         _ = InvokeAsync(StateHasChanged);
+    }
+
+    private async Task ToggleFavorite(int id)
+    {
+        if (!Account.IsLoggedIn)
+        {
+            Navigation.NavigateTo("/login");
+            return;
+        }
+        await Store.ToggleFavoriteAsync(id);
     }
 
     public void Dispose()

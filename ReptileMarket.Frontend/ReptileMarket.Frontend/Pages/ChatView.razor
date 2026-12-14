@@ -1,5 +1,5 @@
 @page "/chats/{Id:int}"
-@implements IDisposable
+@implements IAsyncDisposable
 @inject AccountState Account
 @inject ChatStore Store
 @inject NavigationManager Navigation
@@ -61,7 +61,15 @@
                     </svg>
                 </button>
             </form>
+            @if (!string.IsNullOrWhiteSpace(Error))
+            {
+                <p class="empty-state" role="alert">@Error</p>
+            }
         </div>
+    }
+    else if (!string.IsNullOrWhiteSpace(Store.LastError))
+    {
+        <p class="empty-state" role="alert">@Store.LastError</p>
     }
 </div>
 
@@ -72,30 +80,64 @@
     private string _draft = string.Empty;
     private ElementReference _body;
     private bool _scrollPending;
+    private CancellationTokenSource? _pollCancellation;
+    private Task? _pollTask;
 
-    protected override void OnInitialized()
+    private string? Error;
+
+    protected override async Task OnInitializedAsync()
     {
+        await Account.RestoreSessionAsync();
         if (!Account.IsLoggedIn)
         {
             Navigation.NavigateTo("/login");
             return;
         }
 
-        Chat = Store.Get(Id);
-        if (Chat is null)
-        {
-            Navigation.NavigateTo("/chats");
-            return;
-        }
-
-        _scrollPending = true;
         Store.Changed += OnStoreChanged;
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Account.IsLoggedIn)
+        {
+            Chat = await Store.LoadChatAsync(Id);
+            if (Chat is null && Store.LastError is null) Navigation.NavigateTo("/chats");
+            _scrollPending = true;
+            if (Chat is not null && _pollTask is null)
+            {
+                _pollCancellation = new CancellationTokenSource();
+                _pollTask = PollMessagesAsync(_pollCancellation.Token);
+            }
+        }
     }
 
     private void OnStoreChanged()
     {
-        _scrollPending = true;
+        var updated = Store.Get(Id);
+        if (updated is not null)
+        {
+            var oldLastMessageId = Chat?.Messages.LastOrDefault()?.Id;
+            var newLastMessageId = updated.Messages.LastOrDefault()?.Id;
+            if (oldLastMessageId != newLastMessageId) _scrollPending = true;
+            Chat = updated;
+        }
         _ = InvokeAsync(StateHasChanged);
+    }
+
+    private async Task PollMessagesAsync(CancellationToken cancellationToken)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(cancellationToken))
+            {
+                await Store.PollMessagesAsync(Id);
+            }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+        }
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -109,7 +151,7 @@
         await JS.InvokeVoidAsync("rmChatScrollToEnd", _body);
     }
 
-    private void Send()
+    private async Task Send()
     {
         var text = _draft.Trim();
         if (text.Length == 0)
@@ -118,11 +160,34 @@
         }
 
         _draft = string.Empty;
-        Store.SendMessage(Id, text);
+        try
+        {
+            await Store.SendMessageAsync(Id, text);
+            Chat = Store.Get(Id);
+            Error = null;
+            _scrollPending = true;
+        }
+        catch (Exception ex) when (ex is MarketplaceApiException or HttpRequestException)
+        {
+            Error = ex.Message;
+            _draft = text;
+        }
     }
 
-    public void Dispose()
+    public async ValueTask DisposeAsync()
     {
+        _pollCancellation?.Cancel();
+        if (_pollTask is not null)
+        {
+            try
+            {
+                await _pollTask;
+            }
+            catch (OperationCanceledException)
+            {
+            }
+        }
+        _pollCancellation?.Dispose();
         Store.Changed -= OnStoreChanged;
     }
 }
