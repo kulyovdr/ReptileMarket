@@ -1,0 +1,2 @@
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\bin\Release\net9.0\publish\segmentation-rules.json
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\bin\Release\net9.0\publish\web.config
