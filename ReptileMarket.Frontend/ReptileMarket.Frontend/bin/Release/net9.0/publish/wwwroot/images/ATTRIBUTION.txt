@@ -1,43 +1,41 @@
 Homepage animal photos
 ======================
 
-Category photos below are CC BY licensed. The rendered homepage links each credit to its iNaturalist observation.
-
 hero-reptile.jpg       No rights reserved (CC0)
 https://www.inaturalist.org/observations/144139836
 
-hemidactylus.jpg       Bill Levine, CC BY
-https://www.inaturalist.org/observations/420114011
+hemitheconyx.jpg       Lucky Atabo, CC BY
+https://www.inaturalist.org/observations/123898233
 
-eublephar.jpg          Viktor Strenada, CC BY
-https://www.inaturalist.org/observations/417959226
+eublephar.jpg          No rights reserved (CC0)
+https://www.inaturalist.org/observations/289066432
 
-crested-gecko.jpg      todayisanardeiday, CC BY
-https://www.inaturalist.org/observations/419796556
+crested-gecko.jpg      No rights reserved (CC0)
+https://www.inaturalist.org/observations/289122533
 
-day-gecko.jpg          Lisa Hester, CC BY
-https://www.inaturalist.org/observations/419396473
+day-gecko.jpg          Charly, CC BY
+https://www.inaturalist.org/observations/164119965
 
-ball-python.jpg        Abdul Hanif Arromy, CC BY
-https://www.inaturalist.org/observations/410959954
+ball-python.jpg        Diogo Luiz, CC BY
+https://www.inaturalist.org/observations/30488744
 
-bearded-dragon.jpg     Viktor Strenada, CC BY
-https://www.inaturalist.org/observations/419024504
+bearded-dragon.jpg     No rights reserved (CC0)
+https://www.inaturalist.org/observations/144139836
 
-corn-snake.jpg         Katrina Smith, CC BY
-https://www.inaturalist.org/observations/419660916
+corn-snake.jpg         Liliana Alencastro, CC BY
+https://www.inaturalist.org/observations/249161552
 
-veiled-chameleon.jpg   Viktor Strenada, CC BY
-https://www.inaturalist.org/observations/417939364
+veiled-chameleon.jpg   Bob, CC BY
+https://www.inaturalist.org/observations/150820075
 
-kingsnake.jpg          ncb1221, CC BY
-https://www.inaturalist.org/observations/419658854
+kingsnake.jpg          No rights reserved (CC0)
+https://www.inaturalist.org/observations/166735395
 
-tokay-gecko.jpg        Piotr Lukasik, CC BY
-https://www.inaturalist.org/observations/418808906
+tokay-gecko.jpg        Kseniia Marianna Prondzynska, CC BY
+https://www.inaturalist.org/observations/246462327
 
-knob-tail-gecko.jpg    Matthew Inabinett, CC BY
-https://www.inaturalist.org/observations/307001692
+knob-tail-gecko.jpg    Miguel de Salas, CC BY-SA
+https://www.inaturalist.org/observations/84366268
 
-turtle.jpg             Luc Wyn, CC BY
-https://www.inaturalist.org/observations/420119876
+turtle.jpg             zebedeugalinha, CC BY
+https://www.inaturalist.org/observations/358041912

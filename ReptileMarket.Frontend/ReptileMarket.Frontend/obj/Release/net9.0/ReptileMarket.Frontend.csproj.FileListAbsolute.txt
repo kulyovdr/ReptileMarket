@@ -816,7 +816,6 @@ C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Fronte
 C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\blazor.build.boot-extension.json
 C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\blazor.boot.json
 C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\compressed\rgtiz8n6fm-{0}-swaaxjjtw1-swaaxjjtw1.gz
-C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\compressed\tk0j6dz78s-{0}-he9og0ipx6-he9og0ipx6.gz
 C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\compressed\wj6kd0lbny-{0}-lb85u9yzky-lb85u9yzky.gz
 C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\compressed\2sx5r69by7-{0}-f91uhwhjeq-f91uhwhjeq.gz
 C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\compressed\vwfbbj52p6-{0}-2eio9mk4wy-2eio9mk4wy.gz
@@ -1036,11 +1035,11 @@ C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Fronte
 C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\refint\ReptileMarket.Frontend.dll
 C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\ReptileMarket.Frontend.pdb
 C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\ref\ReptileMarket.Frontend.dll
-C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\bin\Release\net9.0\wwwroot\_framework\ReptileMarket.Frontend.89lv0lr34a.wasm
-C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\bin\Release\net9.0\wwwroot\_framework\ReptileMarket.Frontend.s05zbmtfnb.pdb
-C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\bin\Release\net9.0\wwwroot\_framework\ReptileMarket.Frontend.89lv0lr34a.wasm.gz
-C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\bin\Release\net9.0\wwwroot\_framework\ReptileMarket.Frontend.s05zbmtfnb.pdb.gz
-C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\compressed\qzn1dx5yfr-{0}-cdiwsw491j-cdiwsw491j.gz
-C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\compressed\5aeopxt7fp-{0}-89lv0lr34a-89lv0lr34a.gz
-C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\compressed\ctcv9u6u1u-{0}-s05zbmtfnb-s05zbmtfnb.gz
-C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\compressed\m30wbuje65-{0}-itdu393p2o-itdu393p2o.gz
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\compressed\tk0j6dz78s-{0}-x73rwmoukf-x73rwmoukf.gz
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\bin\Release\net9.0\wwwroot\_framework\ReptileMarket.Frontend.1ab2guutiw.wasm
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\bin\Release\net9.0\wwwroot\_framework\ReptileMarket.Frontend.a2hoothw5j.pdb
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\bin\Release\net9.0\wwwroot\_framework\ReptileMarket.Frontend.1ab2guutiw.wasm.gz
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\bin\Release\net9.0\wwwroot\_framework\ReptileMarket.Frontend.a2hoothw5j.pdb.gz
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\compressed\5aeopxt7fp-{0}-1ab2guutiw-1ab2guutiw.gz
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\compressed\ctcv9u6u1u-{0}-a2hoothw5j-a2hoothw5j.gz
+C:\Users\danil\Desktop\ReptileMarket\ReptileMarket.Frontend\ReptileMarket.Frontend\obj\Release\net9.0\compressed\m30wbuje65-{0}-li7rgukuej-li7rgukuej.gz

@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "ReptileMarket.Frontend",
   "resources": {
-    "hash": "sha256-2xx40EVKfe2DcsZfKJmee54kT6itf5S/XgPePGgH7nI=",
+    "hash": "sha256-JBYPnQZtnn9YgjWKmepOy6CD0mrYD/kBDhtzDkBjEME=",
     "fingerprinting": {
       "Microsoft.AspNetCore.Components.yr9mbgchro.wasm": "Microsoft.AspNetCore.Components.wasm",
       "Microsoft.AspNetCore.Components.Web.gnzf0ywwa4.wasm": "Microsoft.AspNetCore.Components.Web.wasm",
@@ -37,7 +37,7 @@
       "System.Text.RegularExpressions.kko5ac1sj1.wasm": "System.Text.RegularExpressions.wasm",
       "System.Threading.0v7fr48sih.wasm": "System.Threading.wasm",
       "System.Private.CoreLib.7k3lx973fb.wasm": "System.Private.CoreLib.wasm",
-      "ReptileMarket.Frontend.89lv0lr34a.wasm": "ReptileMarket.Frontend.wasm",
+      "ReptileMarket.Frontend.1ab2guutiw.wasm": "ReptileMarket.Frontend.wasm",
       "dotnet.js": "dotnet.js",
       "dotnet.native.6sals8nuk0.js": "dotnet.native.js",
       "dotnet.native.zzmgzj9wb3.wasm": "dotnet.native.wasm",
@@ -97,7 +97,7 @@
       "System.Text.Json.bicvinsh3t.wasm": "sha256-E193FCh3dzIVOXimOem5yd9U9G7SOWFp65S4TyLU13s=",
       "System.Text.RegularExpressions.kko5ac1sj1.wasm": "sha256-pBU5xrbAIhYCjypX6ly7dIHa2b5jgeiZb7xbQ+atqFA=",
       "System.Threading.0v7fr48sih.wasm": "sha256-dB+Ja+sbu1fTFvNZYOfX2J0mvql7fOie2zyYwG+eiNA=",
-      "ReptileMarket.Frontend.89lv0lr34a.wasm": "sha256-XGHDDvVnoWczb6vtz7NdPkp3EdVMG4Ffv2WWe/P3DiM="
+      "ReptileMarket.Frontend.1ab2guutiw.wasm": "sha256-Z/IhsUDty5yZjpK7poN6TFlIj8iSLpUEfcwu3yhPFrU="
     }
   },
   "cacheBootResources": true,

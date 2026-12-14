@@ -8,11 +8,7 @@
         <a class="btn btn-outline hero-btn" href="/catalog">Смотреть каталог</a>
     </div>
     <div class="hero-image">
-        <img src="images/hero-reptile.jpg" alt="Бородатая агама среди камней" />
-        <a class="hero-photo-credit" href="https://www.inaturalist.org/observations/144139836"
-           target="_blank" rel="noopener noreferrer" aria-label="Фото с лицензией CC0, iNaturalist">
-            Фото: CC0 · iNaturalist
-        </a>
+        <img src="images/eublephar.webp" alt="Эублефар" />
     </div>
 </section>
 
@@ -23,18 +19,12 @@
         <div class="cat-grid @(Expanded ? "cat-grid-expanded" : "")">
             @foreach (var category in VisibleCategories)
             {
-                <div class="cat-card">
-                    <a class="cat-card-link" href="@($"/catalog?species={Uri.EscapeDataString(category.Name)}")">
-                        <div class="cat-photo">
-                            <img src="images/@category.ImageFile" alt="@category.Name" loading="lazy" />
-                        </div>
-                        <span class="cat-name">@category.Name</span>
-                    </a>
-                    <a class="cat-photo-credit" href="@category.Source" target="_blank" rel="noopener noreferrer"
-                       title="Изображение лицензировано по CC BY">
-                        Фото: @category.Author · CC BY
-                    </a>
-                </div>
+                <a class="cat-card" href="@($"/catalog?species={Uri.EscapeDataString(category.Name)}")">
+                    <div class="cat-photo">
+                        <img src="images/@category.ImageFile" alt="@category.Name" loading="lazy" />
+                    </div>
+                    <span class="cat-name">@category.Name</span>
+                </a>
             }
         </div>
 
@@ -47,7 +37,7 @@
 </section>
 
 @code {
-    private record Category(string Name, string Slug, string ImageFile, string Author, string Source);
+    private record Category(string Name, string Slug, string ImageFile);
 
     private bool Expanded { get; set; }
 
@@ -61,17 +51,17 @@
 
     private static readonly Category[] Categories =
     [
-        new("Гемитеконникс", "hemidactylus", "hemidactylus.jpg", "Bill Levine", "https://www.inaturalist.org/observations/420114011"),
-        new("Эублефар", "eublepharis", "eublephar.jpg", "Viktor Strenada", "https://www.inaturalist.org/observations/417959226"),
-        new("Бананоед", "correlophus", "crested-gecko.jpg", "todayisanardeiday", "https://www.inaturalist.org/observations/419796556"),
-        new("Фельзума", "fehsuma", "day-gecko.jpg", "Lisa Hester", "https://www.inaturalist.org/observations/419396473"),
-        new("Королевский питон", "royal-python", "ball-python.jpg", "Abdul Hanif Arromy", "https://www.inaturalist.org/observations/410959954"),
-        new("Бородатая агама", "bearded-dragon", "bearded-dragon.jpg", "Viktor Strenada", "https://www.inaturalist.org/observations/419024504"),
-        new("Маисовый полоз", "corn-snake", "corn-snake.jpg", "Katrina Smith", "https://www.inaturalist.org/observations/419660916"),
-        new("Йеменский хамелеон", "yemen-chameleon", "veiled-chameleon.jpg", "Viktor Strenada", "https://www.inaturalist.org/observations/417939364"),
-        new("Королевская змея", "king-snake", "kingsnake.jpg", "ncb1221", "https://www.inaturalist.org/observations/419658854"),
-        new("Токи", "tokay", "tokay-gecko.jpg", "Piotr Lukasik", "https://www.inaturalist.org/observations/418808906"),
-        new("Нефрус", "nephrus", "knob-tail-gecko.jpg", "Matthew Inabinett", "https://www.inaturalist.org/observations/307001692"),
-        new("Черепахи", "turtles", "turtle.jpg", "Luc Wyn", "https://www.inaturalist.org/observations/420119876")
+        new("Гемитеконникс", "hemitheconyx", "hamitheconyx.webp"),
+        new("Эублефар", "eublepharis", "eublephar.webp"),
+        new("Бананоед", "correlophus", "crested-gecko.webp"),
+        new("Фельзума", "fehsuma", "day-gecko.webp"),
+        new("Королевский питон", "royal-python", "ball-python.webp"),
+        new("Бородатая агама", "bearded-dragon", "bearded-dragon.webp"),
+        new("Маисовый полоз", "corn-snake", "corn-snake.webp"),
+        new("Йеменский хамелеон", "yemen-chameleon", "veiled-chameleon.webp"),
+        new("Королевская змея", "king-snake", "kingsnake.webp"),
+        new("Токи", "tokay", "tokay-gecko.webp"),
+        new("Нефрус", "nephrus", "knob-tail-gecko.webp"),
+        new("Черепахи", "turtles", "turtle.webp")
     ];
 }
